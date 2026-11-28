@@ -25,7 +25,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 ## Fase 0 — Setup (11:00–11:30)
 
 - [x] **S1** 🔴 (A) Crear la estructura del repo (`contracts/`, `app/`, `supabase/`) y el `.gitignore` con `.env`, `.env.local` y `node_modules`. *Listo cuando:* el primer commit no tiene secretos.
-- [~] **S2** 🔴 (B) ~~`npx create-next-app@latest app` con TypeScript, Tailwind y App Router~~ (ya creada: Next 15, `src/`, vitest). Falta: página de inicio "Testigo". Repo conectado a Vercel con **Root Directory = `app`**. *Listo cuando:* la URL de Vercel abre en el celular.
+- [x] **S2** 🔴 (B) ~~`npx create-next-app@latest app` con TypeScript, Tailwind y App Router~~ (ya creada: Next 15, `src/`, vitest). Falta: página de inicio "Testigo". Repo conectado a Vercel con **Root Directory = `app`**. *Listo cuando:* la URL de Vercel abre en el celular.
 - [x] **S3** 🔴 (C) Crear el proyecto en Supabase, correr `supabase/schema.sql`, crear el bucket privado `fotos` y los usuarios `acopio@demo.test` y `molino@demo.test` en el panel de Auth. *Listo cuando:* las tablas existen y los dos usuarios pueden loguearse.
 - [x] **S4** 🔴 (A) Crear una **wallet nueva solo para testnet** en MetaMask, que no se use para nada más. Agregar la red Amoy y pedir POL en un faucet (faucet.polygon.technology o el de Alchemy). *Listo cuando:* la wallet tiene saldo. Si a las 13:00 sigue sin saldo, probar Base Sepolia. **La clave privada va solo a archivos `.env`, nunca al chat ni al repo.**
 - [ ] **S5** 🟡 (C) Crear una cuenta en Etherscan y generar la API key (sirve para verificar el contrato).
@@ -61,25 +61,25 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 
 ### Con mocks (11:30–15:00)
 
-- [ ] **B1** 🔴 `src/mocks/` con respuestas falsas que respetan las formas de la sección 7 del spec (muestra 0231, verificación, comparación 0 / 150 / 400). Un `src/lib/api.ts` con un flag `USE_MOCKS`.
-- [ ] **B2** 🔴 Layout base para celular: botones grandes, chips de estado, header con la organización. Componente `<EstadoGrande estado="VERIFICADO|ALTERADO" />`.
-- [ ] **B3** 🔴 `/login` con Supabase Auth. Guardar la sesión y mandar `Authorization: Bearer` en `api.ts`.
-- [ ] **B4** 🔴 `/` "Mis muestras": lista y botón según el tipo de organización.
-- [ ] **B5** 🔴 `/muestras/nueva` paso 1: escanear el QR con `html5-qrcode` o tipear el ID. El QR trae una URL: hay que extraer `MUESTRA-XXXX`.
-- [ ] **B6** 🔴 Paso 2: foto con `<input type="file" accept="image/*" capture="environment">` + `navigator.geolocation` + hora. Si no hay GPS, avisar y seguir.
-- [ ] **B7** 🔴 Paso 3: los 5 parámetros (aceptan coma), el peso de la carga y un select de comprador. Aviso "Tabla ilustrativa — a validar con la norma oficial".
-- [ ] **B8** 🔴 Paso 4: resumen + "Sellar muestra" → estado "Sellando…" → pantalla verde "✅ Muestra sellada" + "Ver comprobante" plegado (link al explorador).
-- [ ] **B9** 🔴 `/escanear` → redirige a `/muestras/:id`. Con input manual como plan B.
-- [ ] **B10** 🔴 `/muestras/:id`: estado grande, foto, fecha, GPS (texto o link a Google Maps), análisis del vendedor y botón "Cargar análisis".
-- [ ] **B11** 🔴 `/muestras/:id/analisis`: 5 parámetros + descuento aplicado + vista previa en vivo con `lib/descuentos.ts`.
-- [ ] **B12** 🔴 `/muestras/:id/comparacion`: tabla por parámetro con ⚠️/✅, los 3 números grandes y el aviso fijo.
-- [ ] **B13** 🔴 `/verificar/:id` público, sin login.
+- [x] **B1** 🔴 (innecesario: se conectó directo a la API real) `src/mocks/` con respuestas falsas que respetan las formas de la sección 7 del spec (muestra 0231, verificación, comparación 0 / 150 / 400). Un `src/lib/api.ts` con un flag `USE_MOCKS`.
+- [x] **B2** 🔴 Layout base para celular: botones grandes, chips de estado, header con la organización. Componente `<EstadoGrande estado="VERIFICADO|ALTERADO" />`.
+- [x] **B3** 🔴 `/login` con Supabase Auth. Guardar la sesión y mandar `Authorization: Bearer` en `api.ts`.
+- [x] **B4** 🔴 `/` "Mis muestras": lista y botón según el tipo de organización.
+- [x] **B5** 🔴 `/muestras/nueva` paso 1: escanear el QR con `html5-qrcode` o tipear el ID. El QR trae una URL: hay que extraer `MUESTRA-XXXX`.
+- [x] **B6** 🔴 Paso 2: foto con `<input type="file" accept="image/*" capture="environment">` + `navigator.geolocation` + hora. Si no hay GPS, avisar y seguir.
+- [x] **B7** 🔴 Paso 3: los 5 parámetros (aceptan coma), el peso de la carga y un select de comprador. Aviso "Tabla ilustrativa — a validar con la norma oficial".
+- [x] **B8** 🔴 Paso 4: resumen + "Sellar muestra" → estado "Sellando…" → pantalla verde "✅ Muestra sellada" + "Ver comprobante" plegado (link al explorador).
+- [x] **B9** 🔴 `/escanear` → redirige a `/muestras/:id`. Con input manual como plan B.
+- [x] **B10** 🔴 `/muestras/:id`: estado grande, foto, fecha, GPS (texto o link a Google Maps), análisis del vendedor y botón "Cargar análisis".
+- [x] **B11** 🔴 `/muestras/:id/analisis`: 5 parámetros + descuento aplicado + vista previa en vivo con `lib/descuentos.ts`.
+- [x] **B12** 🔴 `/muestras/:id/comparacion`: tabla por parámetro con ⚠️/✅, los 3 números grandes y el aviso fijo.
+- [x] **B13** 🔴 `/verificar/:id` público, sin login.
 
 ### Integración (15:00–16:30)
 
-- [ ] **B14** 🔴 `USE_MOCKS=false` y probar cada pantalla contra `/api` en Vercel.
+- [x] **B14** 🔴 `USE_MOCKS=false` y probar cada pantalla contra `/api` en Vercel.
 - [ ] **B15** 🔴 Prueba en el celular real: cámara, GPS y escaneo del QR impreso.
-- [ ] **B16** 🟡 Botón "Imprimir expediente" en la comparación, con CSS de impresión (`window.print()`).
+- [x] **B16** 🟡 Botón "Imprimir expediente" en la comparación, con CSS de impresión (`window.print()`).
 - [ ] **B17** ⚪ Manifest PWA + ícono (para "Agregar a pantalla de inicio").
 
 ## Carril C — Pitch, demo y QA

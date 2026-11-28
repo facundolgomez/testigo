@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
+/* Paleta sacada del logo de Testigo */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --oro: #d9a441;
+  --oro-oscuro: #b8862a;
+  --oro-claro: #f3e3bd;
+  --verde: #1e2a1c;
+  --crema: #f5f0e6;
+  --fondo: #f7f6f2;
+  --borde: #e4ddcd;
+  --ok: #2f7d32;
+  --ok-claro: #e3f1e2;
+  --mal: #b3261e;
+  --mal-claro: #fbe4e1;
+  --alerta: #a15c00;
+  --alerta-claro: #fdf0d8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-oro: var(--oro);
+  --color-oro-oscuro: var(--oro-oscuro);
+  --color-oro-claro: var(--oro-claro);
+  --color-verde: var(--verde);
+  --color-crema: var(--crema);
+  --color-fondo: var(--fondo);
+  --color-borde: var(--borde);
+  --color-ok: var(--ok);
+  --color-ok-claro: var(--ok-claro);
+  --color-mal: var(--mal);
+  --color-mal-claro: var(--mal-claro);
+  --color-alerta: var(--alerta);
+  --color-alerta-claro: var(--alerta-claro);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: var(--verde);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* El lector de QR inyecta su propio HTML */
+#lector-qr video {
+  border-radius: 12px;
+  width: 100% !important;
+}
+#lector-qr {
+  border: none !important;
+}
+
+@media print {
+  .no-imprimir {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .solo-imprimir {
+    display: block !important;
+  }
+}
+.solo-imprimir {
+  display: none;
 }
