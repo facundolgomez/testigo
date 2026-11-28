@@ -45,7 +45,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 ### Backend (13:30–16:00)
 
 - [ ] **A7** 🔴 `lib/supabase.ts` (cliente con service role) + helper `usuarioDesdeRequest(req)` que valida el Bearer y devuelve el perfil y la organización. Ruta `GET /api/me`.
-- [ ] **A8** 🔴 `lib/chain.ts` con viem: las funciones de la sección 7.1. *Listo cuando:* un script de prueba registra una muestra en la red local y `verificarHash` da true.
+- [x] **A8** 🔴 `lib/chain.ts` con viem: las funciones de la sección 7.1. *Listo cuando:* un script de prueba registra una muestra en la red local y `verificarHash` da true.
 - [ ] **A9** 🔴 `POST /api/muestras`: subir la foto, calcular el hash de la foto, insertar, calcular el hash del registro, llamar a `registrarMuestra` y guardar la tx. *Listo cuando:* con curl o Postman queda la fila en Supabase y la tx en el explorador.
 - [ ] **A10** 🔴 `GET /api/verificar/:id` (público): recalcular y llamar a `verificarHash`. *Listo cuando:* da `VERIFICADO` para la 0231.
 - [ ] **A11** 🔴 `POST /api/demo/alterar/:id` y `/api/demo/reset/:id`, protegidos con `DEMO_MODE`. *Listo cuando:* alterar → `ALTERADO`; reset → `VERIFICADO`.
