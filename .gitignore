@@ -24,3 +24,7 @@ contracts/ignition/deployments/chain-31337/
 # varios
 .DS_Store
 *.log
+
+# deploys locales (cambian cada vez que se reinicia el nodo)
+contracts/deployments/localhost.json
+contracts/deployments/hardhat.json

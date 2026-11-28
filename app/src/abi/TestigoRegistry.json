@@ -1,0 +1,915 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "operador",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "idHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "hashAnalisis",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "descuentoAplicado",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "enum TestigoRegistry.Origen",
+        "name": "origen",
+        "type": "uint8"
+      }
+    ],
+    "name": "AnalisisCompradorRegistrado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "idHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "segunVendedor",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "segunComprador",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "aplicado",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "fueraTolerancia",
+        "type": "uint8"
+      }
+    ],
+    "name": "ComparacionRealizada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "idHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "descuentoExcesivo",
+        "type": "bool"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "descuentoNoSustentado",
+        "type": "bool"
+      }
+    ],
+    "name": "ConflictoDetectado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "idHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "hashPdf",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ExpedienteGenerado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "idHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "hashRegistro",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "vendedorOrg",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "compradorOrg",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "timestamp",
+        "type": "uint64"
+      }
+    ],
+    "name": "MuestraRegistrada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "OPERADOR_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TABLA_OFICIAL",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TABLA_VERSION",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "humedad",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosPicados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosDanados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "materiasExtranas",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "pesoHectolitrico",
+            "type": "uint16"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.Parametros",
+        "name": "p",
+        "type": "tuple"
+      }
+    ],
+    "name": "calcularDescuento",
+    "outputs": [
+      {
+        "internalType": "uint16",
+        "name": "total",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16[5]",
+        "name": "porParametro",
+        "type": "uint16[5]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      }
+    ],
+    "name": "getAnalisisComprador",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "bytes32",
+            "name": "hashAnalisis",
+            "type": "bytes32"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint16",
+                "name": "humedad",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "granosPicados",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "granosDanados",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "materiasExtranas",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "pesoHectolitrico",
+                "type": "uint16"
+              }
+            ],
+            "internalType": "struct TestigoRegistry.Parametros",
+            "name": "parametros",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint16",
+            "name": "descuentoAplicado",
+            "type": "uint16"
+          },
+          {
+            "internalType": "enum TestigoRegistry.Origen",
+            "name": "origen",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint64",
+            "name": "timestamp",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bool",
+            "name": "existe",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.AnalisisComprador",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      }
+    ],
+    "name": "getComparacion",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "descuentoSegunVendedor",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "descuentoSegunComprador",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "descuentoAplicado",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint8",
+            "name": "fueraTolerancia",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "descuentoExcesivo",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "descuentoNoSustentado",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "conflicto",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.Comparacion",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      }
+    ],
+    "name": "getExpedientes",
+    "outputs": [
+      {
+        "internalType": "bytes32[]",
+        "name": "",
+        "type": "bytes32[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      }
+    ],
+    "name": "getMuestra",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "bytes32",
+            "name": "hashRegistro",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "vendedorOrg",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "compradorOrg",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "timestamp",
+            "type": "uint64"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint16",
+                "name": "humedad",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "granosPicados",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "granosDanados",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "materiasExtranas",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint16",
+                "name": "pesoHectolitrico",
+                "type": "uint16"
+              }
+            ],
+            "internalType": "struct TestigoRegistry.Parametros",
+            "name": "vendedor",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bool",
+            "name": "existe",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.Muestra",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "hashAnalisis",
+        "type": "bytes32"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "humedad",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosPicados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosDanados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "materiasExtranas",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "pesoHectolitrico",
+            "type": "uint16"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.Parametros",
+        "name": "p",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint16",
+        "name": "descuentoAplicado",
+        "type": "uint16"
+      },
+      {
+        "internalType": "enum TestigoRegistry.Origen",
+        "name": "origen",
+        "type": "uint8"
+      }
+    ],
+    "name": "registrarAnalisisComprador",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "hashPdf",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarExpediente",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "hashRegistro",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "vendedorOrg",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "compradorOrg",
+        "type": "bytes32"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "humedad",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosPicados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "granosDanados",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "materiasExtranas",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "pesoHectolitrico",
+            "type": "uint16"
+          }
+        ],
+        "internalType": "struct TestigoRegistry.Parametros",
+        "name": "p",
+        "type": "tuple"
+      }
+    ],
+    "name": "registrarMuestra",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "reglas",
+    "outputs": [
+      {
+        "internalType": "uint16",
+        "name": "base",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "paso",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "descuentoPorPaso",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "tolerancia",
+        "type": "uint16"
+      },
+      {
+        "internalType": "bool",
+        "name": "menorEsPeor",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "hashCalculado",
+        "type": "bytes32"
+      }
+    ],
+    "name": "verificarHash",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]
