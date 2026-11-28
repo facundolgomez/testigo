@@ -172,3 +172,13 @@ export interface DemoRespuesta {
   granos_picados: number;
   verificacion: EstadoVerificacion;
 }
+
+/** GET /api/precintos (pendientes de usar) y POST /api/precintos { cantidad } (recién reservados) */
+export interface PrecintoApi {
+  id: string; // "MUESTRA-0231"
+  creado_en: string;
+}
+
+export interface PrecintosRespuesta {
+  precintos: PrecintoApi[];
+}

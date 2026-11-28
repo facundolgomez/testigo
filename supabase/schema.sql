@@ -63,3 +63,35 @@ alter table analisis_comprador enable row level security;
 insert into storage.buckets (id, name, public)
 values ('fotos', 'fotos', false)
 on conflict (id) do nothing;
+
+-- Precintos con numeración automática (MUESTRA-0231, 0232, …). La app los reserva con
+-- reservar_precintos() y nadie tipea números: cada ID sale una sola vez de la secuencia.
+create sequence if not exists precinto_seq start 231;
+
+create table if not exists precintos (
+  id text primary key,
+  organizacion_id uuid not null references organizaciones(id),
+  creado_en timestamptz default now()
+);
+create index if not exists precintos_org_idx on precintos (organizacion_id);
+alter table precintos enable row level security;
+
+create or replace function reservar_precintos(p_org uuid, p_cantidad int)
+returns setof text
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_cantidad < 1 or p_cantidad > 40 then
+    raise exception 'La cantidad tiene que ser entre 1 y 40';
+  end if;
+  return query
+    insert into precintos (id, organizacion_id)
+    select 'MUESTRA-' || lpad(nextval('precinto_seq')::text, 4, '0'), p_org
+    from generate_series(1, p_cantidad)
+    returning precintos.id;
+end;
+$$;
+
+revoke execute on function reservar_precintos(uuid, int) from public, anon, authenticated;
