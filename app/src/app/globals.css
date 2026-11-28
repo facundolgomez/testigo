@@ -56,6 +56,9 @@ body {
 }
 
 @media print {
+  @page {
+    margin: 12mm;
+  }
   .no-imprimir {
     display: none !important;
   }

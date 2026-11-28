@@ -32,9 +32,14 @@ export default function Inicio() {
           <BotonLink href="/escanear">📷 Escanear QR</BotonLink>
         )}
         {esAcopio ? (
-          <BotonLink href="/escanear" variante="secundario">
-            📷 Buscar una muestra por QR
-          </BotonLink>
+          <>
+            <BotonLink href="/precintos" variante="secundario">
+              🖨️ Imprimir precintos QR
+            </BotonLink>
+            <BotonLink href="/escanear" variante="secundario">
+              📷 Buscar una muestra por QR
+            </BotonLink>
+          </>
         ) : null}
       </div>
 
