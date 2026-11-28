@@ -130,13 +130,38 @@ async function main() {
   const lista = await llamar("GET", "/api/muestras", acopio);
   ok(lista.json?.muestras?.some((m: { id: string }) => m.id === id), "GET /api/muestras la incluye");
 
+  // --- A17: el vendedor carga el análisis que le pasó el comprador (DECLARADO_POR_VENDEDOR)
+  const id2 = `${id}-D`;
+  const form2 = new FormData();
+  form2.append("foto", new Blob([png], { type: "image/png" }), "foto.png");
+  const datos2 = JSON.parse(String(form.get("datos")));
+  form2.append("datos", JSON.stringify({ ...datos2, id: id2, comprador_org_id: null }));
+  const sello2 = await llamar("POST", "/api/muestras", acopio, form2);
+  ok(sello2.status === 201, "sella una muestra sin comprador", sello2.json);
+  const det3 = await llamar("GET", `/api/muestras/${id2}`, acopio);
+  ok(det3.json?.origen_si_carga === "DECLARADO_POR_VENDEDOR", "el vendedor cargaría como DECLARADO_POR_VENDEDOR", det3.json);
+  const an2 = await llamar("POST", `/api/muestras/${id2}/analisis`, acopio, {
+    analisis: { humedad: "13,50", granos_picados: "0,40", granos_danados: "0,50", materias_extranas: "0,30", peso_hectolitrico: "79" },
+    descuento_aplicado: "0",
+  });
+  ok(
+    an2.status === 201 && an2.json?.analisis_comprador?.origen === "DECLARADO_POR_VENDEDOR" && an2.json?.estado === "SIN_CONFLICTO",
+    "análisis declarado por el vendedor → SIN_CONFLICTO",
+    an2.json,
+  );
+
   // --- limpieza (la base; en la cadena queda)
   const sb = supabaseAdmin();
-  const foto = sello.json.muestra?.foto_sha256 ? `${id}/${sello.json.muestra.foto_sha256.slice(0, 16)}.png` : null;
-  await sb.from("analisis_comprador").delete().eq("muestra_id", id);
-  await sb.from("muestras").delete().eq("id", id);
-  if (foto) await sb.storage.from(BUCKET_FOTOS).remove([foto]);
-  console.log(`\nTodo OK ✅ (se borró ${id} de la base)`);
+  for (const [mid, s] of [
+    [id, sello],
+    [id2, sello2],
+  ] as const) {
+    const sha = s.json?.muestra?.foto_sha256;
+    await sb.from("analisis_comprador").delete().eq("muestra_id", mid);
+    await sb.from("muestras").delete().eq("id", mid);
+    if (sha) await sb.storage.from(BUCKET_FOTOS).remove([`${mid}/${sha.slice(0, 16)}.png`]);
+  }
+  console.log(`\nTodo OK ✅ (se borraron ${id} y ${id2} de la base)`);
 }
 
 main().catch((e) => {
