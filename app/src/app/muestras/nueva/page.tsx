@@ -115,7 +115,7 @@ export default function NuevaMuestra() {
   if (me.organizacion.tipo !== "ACOPIO") {
     return (
       <Pantalla>
-        <Encabezado me={me} volver="/" />
+        <Encabezado me={me} volver="/inicio" />
         <MensajeError>Solo el vendedor (acopio) registra muestras.</MensajeError>
       </Pantalla>
     );
@@ -137,7 +137,7 @@ export default function NuevaMuestra() {
           </p>
           <Comprobante txUrl={resultado.tx_url} hash={resultado.muestra.hash_registro} />
           <BotonLink href={`/muestras/${resultado.muestra.id}`}>Ver la muestra</BotonLink>
-          <BotonLink href="/" variante="secundario">
+          <BotonLink href="/inicio" variante="secundario">
             Volver al inicio
           </BotonLink>
         </div>
@@ -147,7 +147,7 @@ export default function NuevaMuestra() {
 
   return (
     <Pantalla>
-      <Encabezado me={me} volver="/" />
+      <Encabezado me={me} volver="/inicio" />
       <h1 className="text-2xl font-bold">Registrar muestra</h1>
       <ol className="mt-3 mb-5 flex gap-1">
         {PASOS.map((nombre, i) => (

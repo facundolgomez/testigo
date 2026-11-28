@@ -161,7 +161,7 @@ export default function Comparacion() {
 
       <div className="no-imprimir mt-6 space-y-3">
         {c.conflicto ? <Boton onClick={() => window.print()}>📄 Generar expediente para la Cámara Arbitral</Boton> : null}
-        <BotonLink href="/" variante="secundario">
+        <BotonLink href="/inicio" variante="secundario">
           Volver al inicio
         </BotonLink>
       </div>

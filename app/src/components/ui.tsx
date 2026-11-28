@@ -21,7 +21,7 @@ export function Encabezado({ me, volver }: { me?: MeRespuesta | null; volver?: s
           ←
         </Link>
       ) : null}
-      <Link href="/" className="flex items-center gap-2">
+      <Link href="/inicio" className="flex items-center gap-2">
         <Logo tam={28} />
         <span className="text-lg font-bold tracking-tight">Testigo</span>
       </Link>

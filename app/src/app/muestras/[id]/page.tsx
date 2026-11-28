@@ -45,7 +45,7 @@ export default function DetalleMuestra() {
   if (noExiste) {
     return (
       <Pantalla>
-        <Encabezado me={me} volver="/" />
+        <Encabezado me={me} volver="/inicio" />
         <EstadoGrande estado="NO_ENCONTRADO" />
         <p className="mt-4 text-center font-mono">{decodeURIComponent(id)}</p>
       </Pantalla>
@@ -55,7 +55,7 @@ export default function DetalleMuestra() {
   if (!d) {
     return (
       <Pantalla>
-        <Encabezado me={me} volver="/" />
+        <Encabezado me={me} volver="/inicio" />
         {error ? <MensajeError>{error}</MensajeError> : <Cargando texto="Verificando contra la blockchain…" />}
       </Pantalla>
     );
@@ -66,7 +66,7 @@ export default function DetalleMuestra() {
 
   return (
     <Pantalla>
-      <Encabezado me={me} volver="/" />
+      <Encabezado me={me} volver="/inicio" />
       <div className="mb-4 flex items-center justify-between gap-2">
         <h1 className="font-mono text-2xl font-bold">{m.id}</h1>
         <ChipEstado estado={m.estado} />
