@@ -18,10 +18,9 @@
 
 | | |
 |---|---|
-| **App en vivo** | `<<URL DE VERCEL>>` |
+| **App en vivo** | [testigo-app.vercel.app](https://testigo-app.vercel.app) |
 | **Smart contract (Polygon Amoy)** | [`0x481c5f64685ae8ce2987f1e9e076a2e50ec22094`](https://amoy.polygonscan.com/address/0x481c5f64685ae8ce2987f1e9e076a2e50ec22094) |
-| **Video de la demo** | `<<LINK AL VIDEO>>` |
-| **Verificación pública de una muestra** | `<<URL DE VERCEL>>/verificar/MUESTRA-0230` (sin login) |
+| **Verificación pública de una muestra** | [testigo-app.vercel.app/verificar/MUESTRA-0230](https://testigo-app.vercel.app/verificar/MUESTRA-0230) (sin login) |
 
 ### Probarlo en 1 minuto
 
