@@ -27,7 +27,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 - [x] **S1** 🔴 (A) Crear la estructura del repo (`contracts/`, `app/`, `supabase/`) y el `.gitignore` con `.env`, `.env.local` y `node_modules`. *Listo cuando:* el primer commit no tiene secretos.
 - [~] **S2** 🔴 (B) ~~`npx create-next-app@latest app` con TypeScript, Tailwind y App Router~~ (ya creada: Next 15, `src/`, vitest). Falta: página de inicio "Testigo". Repo conectado a Vercel con **Root Directory = `app`**. *Listo cuando:* la URL de Vercel abre en el celular.
 - [x] **S3** 🔴 (C) Crear el proyecto en Supabase, correr `supabase/schema.sql`, crear el bucket privado `fotos` y los usuarios `acopio@demo.test` y `molino@demo.test` en el panel de Auth. *Listo cuando:* las tablas existen y los dos usuarios pueden loguearse.
-- [ ] **S4** 🔴 (A) Crear una **wallet nueva solo para testnet** en MetaMask, que no se use para nada más. Agregar la red Amoy y pedir POL en un faucet (faucet.polygon.technology o el de Alchemy). *Listo cuando:* la wallet tiene saldo. Si a las 13:00 sigue sin saldo, probar Base Sepolia. **La clave privada va solo a archivos `.env`, nunca al chat ni al repo.**
+- [x] **S4** 🔴 (A) Crear una **wallet nueva solo para testnet** en MetaMask, que no se use para nada más. Agregar la red Amoy y pedir POL en un faucet (faucet.polygon.technology o el de Alchemy). *Listo cuando:* la wallet tiene saldo. Si a las 13:00 sigue sin saldo, probar Base Sepolia. **La clave privada va solo a archivos `.env`, nunca al chat ni al repo.**
 - [ ] **S5** 🟡 (C) Crear una cuenta en Etherscan y generar la API key (sirve para verificar el contrato).
 
 ## Carril A — Blockchain + backend
@@ -39,7 +39,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 - [x] **A2** 🔴 `TestigoRegistry.sol` según la sección 4 del spec técnico: structs, tabla en el constructor, `calcularDescuento`, `registrarMuestra`, `registrarAnalisisComprador` (con la comparación adentro), los getters, `verificarHash` y los eventos.
 - [x] **A3** 🔴 Los 6 tests de la sección 4.6. *Listo cuando:* `npx hardhat test` da todo en verde, y el caso de la demo da 0 / 150 / 400 con conflicto.
 - [x] **A4** 🔴 `scripts/deploy.ts`: despliega, imprime la dirección y copia el ABI a `app/src/abi/`. Probarlo contra la red local (`npx hardhat node`).
-- [ ] **A5** 🔴 Deploy en Amoy (requiere S4). *Listo cuando:* el contrato se ve en amoy.polygonscan.com.
+- [x] **A5** 🔴 Deploy en Amoy (requiere S4). *Listo cuando:* el contrato se ve en amoy.polygonscan.com.
 - [ ] **A6** 🟡 Verificar el contrato en Polygonscan (requiere S5). *Listo cuando:* la pestaña "Contract" muestra el código fuente.
 
 ### Backend (13:30–16:00)

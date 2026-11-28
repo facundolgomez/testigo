@@ -206,11 +206,12 @@ function enSerie<T>(fn: () => Promise<T>): Promise<T> {
 /** En Amoy el RPC suele estimar una propina por debajo del mínimo (25 gwei) y la tx queda colgada. */
 async function comisiones(c: Conexion) {
   if (c.chainId !== 80002) return {};
-  const est = await c.publico.estimateFeesPerGas();
-  const minimo = parseGwei("30");
-  const propina = est.maxPriorityFeePerGas > minimo ? est.maxPriorityFeePerGas : minimo;
-  const maximo = est.maxFeePerGas + propina;
-  return { maxPriorityFeePerGas: propina, maxFeePerGas: maximo };
+  // Y algunos RPC públicos (publicnode) sugieren propinas absurdas (200+ gwei con base de 30).
+  // Usamos propina fija de 30 gwei y tope = 2 × base + propina: entra rápido y cuesta ~10× menos.
+  const bloque = await c.publico.getBlock();
+  const base = bloque.baseFeePerGas ?? parseGwei("30");
+  const propina = parseGwei("30");
+  return { maxPriorityFeePerGas: propina, maxFeePerGas: base * BigInt(2) + propina };
 }
 
 async function escribir(functionName: string, args: unknown[]): Promise<{ txHash: Hex; bloque: number }> {
@@ -225,9 +226,10 @@ async function escribir(functionName: string, args: unknown[]): Promise<{ txHash
         functionName,
         args,
         account: c.cuenta,
-        ...(await comisiones(c)),
       });
-      txHash = await c.wallet.writeContract(request);
+      // Las comisiones van SOLO en el envío: en la simulación (eth_call sin límite de gas)
+      // el nodo asume el gas de un bloque entero × maxFee y responde "insufficient funds".
+      txHash = await c.wallet.writeContract({ ...request, ...(await comisiones(c)) } as typeof request);
       const recibo = await c.publico.waitForTransactionReceipt({ hash: txHash, timeout: 50_000 });
       if (recibo.status !== "success") {
         throw new ApiError(502, "TX_REVERTIDA", "La transacción se minó pero revirtió", { tx_hash: txHash });
