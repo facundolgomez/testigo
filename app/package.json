@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "probar-chain": "tsx --env-file=.env.local scripts/probar-chain.ts",
-    "seed-demo": "tsx --env-file=.env.local scripts/seed-demo.ts"
+    "seed-demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
+    "probar-api": "tsx --env-file=.env.local scripts/probar-api.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
