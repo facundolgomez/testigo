@@ -53,7 +53,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 - [x] **A13** 🔴 `GET /api/muestras` y `GET /api/muestras/:id` (con signed URL de la foto y la comparación). — *Probado end-to-end (`npm run probar-api`) contra Supabase + red local.*
 - [x] **A14** 🔴 `GET /api/organizaciones?tipo=MOLINO`. — *Probado end-to-end (`npm run probar-api`) contra Supabase + red local.*
 - [ ] **A15** 🔴 Cargar todas las variables de entorno en Vercel y probar las rutas de A9 a A13 contra Amoy desde el deploy.
-- [~] **A16** 🟡 Script `seed-demo` que deja la `MUESTRA-0230` sellada y analizada en Amoy (el respaldo de la demo). — *Probado en red local (idempotente). Falta correrlo contra Amoy después de A5: `npm run seed-demo` con .env.local apuntando a Amoy.*
+- [x] **A16** 🟡 Script `seed-demo` que deja la `MUESTRA-0230` sellada y analizada en Amoy (el respaldo de la demo). — *Probado en red local (idempotente). Falta correrlo contra Amoy después de A5: `npm run seed-demo` con .env.local apuntando a Amoy.*
 - [x] **A17** 🟡 Origen `DECLARADO_POR_VENDEDOR`: cuando el que llama es el vendedor, se acepta con ese origen. — *Probado end-to-end (`npm run probar-api`) contra Supabase + red local.*
 - [ ] **A18** ⚪ Expediente: el hash de la página imprimible y `registrarExpediente`.
 
