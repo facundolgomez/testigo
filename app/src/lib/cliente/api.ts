@@ -31,19 +31,28 @@ async function token(): Promise<string | null> {
   return data.session?.access_token ?? null;
 }
 
-/** fetch a /api con el token. Lanza ErrorApi con el mensaje del backend. */
-export async function api<T>(ruta: string, init: RequestInit = {}): Promise<T> {
-  const t = await token();
+async function enviar(ruta: string, init: RequestInit, t: string | null): Promise<Response> {
   const headers = new Headers(init.headers);
   if (t) headers.set("Authorization", `Bearer ${t}`);
   if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
-  let r: Response;
   try {
-    r = await fetch(ruta, { ...init, headers, cache: "no-store" });
+    return await fetch(ruta, { ...init, headers, cache: "no-store" });
   } catch {
     throw new ErrorApi(0, "SIN_CONEXION", "No hay conexión. Revisá internet y probá de nuevo.");
+  }
+}
+
+/** fetch a /api con el token. Lanza ErrorApi con el mensaje del backend. */
+export async function api<T>(ruta: string, init: RequestInit = {}): Promise<T> {
+  const t = await token();
+  let r = await enviar(ruta, init, t);
+  // Token vencido (p. ej. la pestaña estuvo dormida): se renueva una vez y se reintenta.
+  if (r.status === 401 && t) {
+    const { data } = await supabase().auth.refreshSession();
+    const nuevo = data.session?.access_token ?? null;
+    if (nuevo && nuevo !== t) r = await enviar(ruta, init, nuevo);
   }
   const texto = await r.text();
   let cuerpo: unknown = null;

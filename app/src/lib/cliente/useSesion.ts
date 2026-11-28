@@ -24,7 +24,7 @@ export function useSesion() {
         if (vivo) setMe(r);
       } catch (e) {
         if (e instanceof ErrorApi && e.status === 401) {
-          await supabase().auth.signOut();
+          await supabase().auth.signOut({ scope: "local" });
           router.replace(`/login?volver=${encodeURIComponent(ruta)}`);
           return;
         }
@@ -40,6 +40,6 @@ export function useSesion() {
 }
 
 export async function cerrarSesion() {
-  await supabase().auth.signOut();
+  await supabase().auth.signOut({ scope: "local" });
   window.location.href = "/login";
 }
