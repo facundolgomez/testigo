@@ -1,0 +1,26 @@
+# dependencias
+node_modules/
+
+# secretos: NUNCA commitear
+.env
+.env.*
+!.env.example
+
+# builds
+.next/
+out/
+dist/
+coverage/
+
+# hardhat
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/ignition/deployments/chain-31337/
+
+# vercel
+.vercel/
+
+# varios
+.DS_Store
+*.log
