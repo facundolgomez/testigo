@@ -53,7 +53,11 @@ export default function Inicio() {
       ) : null}
       <ul className="space-y-2">
         {datos?.muestras.map((m) => {
-          const otra = esAcopio ? m.comprador?.nombre ?? "Comprador sin Testigo" : m.vendedor?.nombre ?? "—";
+          const otra = esAcopio
+            ? m.comprador
+              ? `Para ${m.comprador.nombre}`
+              : "Esperando al comprador"
+            : `De ${m.vendedor?.nombre ?? "—"}`;
           return (
             <li key={m.id}>
               <Link
@@ -63,7 +67,6 @@ export default function Inicio() {
                 <div className="min-w-0 flex-1">
                   <div className="font-mono font-bold">{m.id}</div>
                   <div className="truncate text-sm text-verde/70">
-                    {esAcopio ? "Para " : "De "}
                     {otra} · {formatearFecha(m.capturada_en)}
                   </div>
                 </div>

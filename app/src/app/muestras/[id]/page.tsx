@@ -113,7 +113,7 @@ export default function DetalleMuestra() {
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-verde/70">Comprador</dt>
-              <dd className="text-right font-semibold">{m.comprador?.nombre ?? "No usa Testigo"}</dd>
+              <dd className="text-right font-semibold">{m.comprador?.nombre ?? "Todavía no la recibió"}</dd>
             </div>
           </dl>
         </Tarjeta>
@@ -167,10 +167,24 @@ export default function DetalleMuestra() {
           <BotonLink href={`/muestras/${m.id}/comparacion`}>
             {d.comparacion.conflicto ? "⚠️ Ver comparación" : "Ver comparación"}
           </BotonLink>
-        ) : d.puede_cargar_analisis ? (
-          <BotonLink href={`/muestras/${m.id}/analisis`}>
-            {d.origen_si_carga === "DECLARADO_POR_VENDEDOR" ? "Cargar análisis de la liquidación" : "Cargar mi análisis"}
-          </BotonLink>
+        ) : d.puede_cargar_analisis && d.origen_si_carga === "PROPIO" ? (
+          <BotonLink href={`/muestras/${m.id}/analisis`}>Cargar mi análisis</BotonLink>
+        ) : d.origen_si_carga === "DECLARADO_POR_VENDEDOR" ? (
+          <div className="space-y-2">
+            <div className="rounded-2xl border-2 border-dashed border-oro bg-crema p-4 text-center">
+              <div className="text-2xl">⏳</div>
+              <div className="font-semibold">Esperando al comprador</div>
+              <p className="mt-1 text-sm text-verde/70">
+                Cuando llegue el camión, el comprador escanea el QR del precinto y carga su análisis. Acá vas a ver la
+                comparación.
+              </p>
+            </div>
+            {d.puede_cargar_analisis ? (
+              <a href={`/muestras/${m.id}/analisis`} className="block text-center text-sm text-verde/70 underline">
+                ¿El comprador no usa Testigo? Cargá el análisis de su liquidación
+              </a>
+            ) : null}
+          </div>
         ) : null}
 
         <Comprobante txUrl={m.tx_url} hash={m.hash_registro} />

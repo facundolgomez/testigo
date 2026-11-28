@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { DatosNuevaMuestra, OrganizacionesRespuesta, SellarRespuesta } from "@/lib/tipos-api";
+import type { DatosNuevaMuestra, SellarRespuesta } from "@/lib/tipos-api";
 import { achicarFoto, api, formatearFecha } from "@/lib/cliente/api";
 import { useSesion } from "@/lib/cliente/useSesion";
 import { PARAMETROS } from "@/lib/descuentos";
@@ -41,18 +41,9 @@ export default function NuevaMuestra() {
   const [gpsEstado, setGpsEstado] = useState<"buscando" | "ok" | "sin">("buscando");
   const [analisis, setAnalisis] = useState<AnalisisTexto>(ANALISIS_VACIO);
   const [peso, setPeso] = useState("");
-  const [compradores, setCompradores] = useState<OrganizacionesRespuesta["organizaciones"]>([]);
-  const [compradorId, setCompradorId] = useState<string>("");
   const [sellando, setSellando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultado, setResultado] = useState<SellarRespuesta | null>(null);
-
-  useEffect(() => {
-    if (!me) return;
-    api<OrganizacionesRespuesta>("/api/organizaciones?tipo=MOLINO")
-      .then((r) => setCompradores(r.organizaciones))
-      .catch(() => {});
-  }, [me]);
 
   // GPS en cuanto se llega al paso de la foto
   useEffect(() => {
@@ -91,7 +82,8 @@ export default function NuevaMuestra() {
     setError(null);
     const datos: DatosNuevaMuestra = {
       id,
-      comprador_org_id: compradorId || null,
+      // El comprador no se elige: es el molino que escanee el QR y cargue su análisis.
+      comprador_org_id: null,
       peso_carga_kg: peso,
       capturada_en: capturadaEn ?? undefined,
       gps,
@@ -224,21 +216,6 @@ export default function NuevaMuestra() {
             value={peso}
             onChange={(e) => setPeso(e.target.value)}
           />
-          <label className="block">
-            <span className="mb-1 block text-sm font-semibold">Comprador</span>
-            <select
-              value={compradorId}
-              onChange={(e) => setCompradorId(e.target.value)}
-              className="w-full rounded-xl border-2 border-borde bg-white px-4 py-3 text-lg outline-none focus:border-oro"
-            >
-              <option value="">No usa Testigo / lo cargo después</option>
-              {compradores.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
           <AvisoTabla />
           <Boton onClick={() => setPaso(3)} disabled={!analisisOk || !pesoOk}>
             Siguiente
@@ -262,7 +239,6 @@ export default function NuevaMuestra() {
                 <div>{formatearFecha(capturadaEn)}</div>
                 <div>{gps ? "📍 Con ubicación" : "📍 Sin ubicación"}</div>
                 <div>⚖️ {Number(peso.replace(/[.\s]/g, "")).toLocaleString("es-AR")} kg</div>
-                <div>🏭 {compradores.find((c) => c.id === compradorId)?.nombre ?? "Comprador sin Testigo"}</div>
               </div>
             </div>
             <dl className="mt-3 divide-y divide-borde text-sm">
@@ -282,6 +258,7 @@ export default function NuevaMuestra() {
           </Tarjeta>
           <p className="text-sm text-verde/70">
             Al sellar, la huella de estos datos y de la foto queda registrada en blockchain. Después no se puede modificar.
+            Cuando llegue a destino, el comprador escanea el QR y carga su análisis.
           </p>
           <MensajeError>{error}</MensajeError>
           <Boton onClick={sellar} disabled={sellando}>

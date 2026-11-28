@@ -150,18 +150,42 @@ async function main() {
     an2.json,
   );
 
+  // --- Flujo sin comprador asignado: el molino escanea el QR, carga su análisis y queda como comprador
+  const id3 = `${id}-E`;
+  const form3 = new FormData();
+  form3.append("foto", new Blob([png], { type: "image/png" }), "foto.png");
+  form3.append("datos", JSON.stringify({ ...datos2, id: id3, comprador_org_id: null }));
+  const sello3 = await llamar("POST", "/api/muestras", acopio, form3);
+  ok(sello3.status === 201, "sella sin elegir comprador", sello3.json);
+  const det4 = await llamar("GET", `/api/muestras/${id3}`, molino);
+  ok(det4.json?.origen_si_carga === "PROPIO" && det4.json?.puede_cargar_analisis, "el molino que escanea puede cargar (PROPIO)", det4.json);
+  const an3 = await llamar("POST", `/api/muestras/${id3}/analisis`, molino, {
+    analisis: { humedad: "13,60", granos_picados: "0,80", granos_danados: "0,50", materias_extranas: "0,30", peso_hectolitrico: "79" },
+    descuento_aplicado: "4",
+  });
+  ok(an3.status === 201 && an3.json?.analisis_comprador?.origen === "PROPIO", "análisis del molino sin comprador previo", an3.json);
+  const listaMolino = await llamar("GET", "/api/muestras", molino);
+  const enMolino = listaMolino.json?.muestras?.find((m: { id: string }) => m.id === id3);
+  ok(enMolino?.comprador?.id === MOLINO, "aparece en la lista del molino, con él como comprador", enMolino);
+  const listaAcopio = await llamar("GET", "/api/muestras", acopio);
+  const enAcopio = listaAcopio.json?.muestras?.find((m: { id: string }) => m.id === id3);
+  ok(enAcopio?.comprador?.id === MOLINO, "el acopio ve quién la recibió", enAcopio);
+  const ver3 = await llamar("GET", `/api/verificar/${id3}`);
+  ok(ver3.json?.estado === "VERIFICADO", "sigue VERIFICADO (el comprador no entra al hash)", ver3.json);
+
   // --- limpieza (la base; en la cadena queda)
   const sb = supabaseAdmin();
   for (const [mid, s] of [
     [id, sello],
     [id2, sello2],
+    [id3, sello3],
   ] as const) {
     const sha = s.json?.muestra?.foto_sha256;
     await sb.from("analisis_comprador").delete().eq("muestra_id", mid);
     await sb.from("muestras").delete().eq("id", mid);
     if (sha) await sb.storage.from(BUCKET_FOTOS).remove([`${mid}/${sha.slice(0, 16)}.png`]);
   }
-  console.log(`\nTodo OK ✅ (se borraron ${id} y ${id2} de la base)`);
+  console.log(`\nTodo OK ✅ (se borraron ${id}, ${id2} y ${id3} de la base)`);
 }
 
 main().catch((e) => {

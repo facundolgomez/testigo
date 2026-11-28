@@ -44,12 +44,17 @@ export function gps(m: MuestraRow): GpsApi | null {
   return { lat: gpsAGrados(m.gps_lat), lon: gpsAGrados(m.gps_lon), precision_m: m.gps_precision_m };
 }
 
-export function muestraApi(m: MuestraRow, orgs: Map<string, Organizacion>): MuestraApi {
+/**
+ * `compradorPorAnalisis`: si la muestra se selló sin comprador, el molino que la escaneó y cargó
+ * su análisis (PROPIO) pasa a ser el comprador. No se guarda en `muestras` porque cambiaría el hash.
+ */
+export function muestraApi(m: MuestraRow, orgs: Map<string, Organizacion>, compradorPorAnalisis?: string | null): MuestraApi {
+  const compradorId = m.comprador_org_id ?? compradorPorAnalisis ?? null;
   return {
     id: m.id,
     producto: m.producto,
     vendedor: org(orgs.get(m.vendedor_org_id)),
-    comprador: m.comprador_org_id ? org(orgs.get(m.comprador_org_id)) : null,
+    comprador: compradorId ? org(orgs.get(compradorId)) : null,
     peso_carga_kg: m.peso_carga_kg,
     capturada_en: m.capturada_en,
     gps: gps(m),

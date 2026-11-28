@@ -21,19 +21,43 @@ export const maxDuration = 60;
 
 const MAX_FOTO_BYTES = 4 * 1024 * 1024; // Vercel corta los bodies en ~4,5 MB
 
-/** GET /api/muestras — muestras donde mi organización es vendedora o compradora. */
+/**
+ * GET /api/muestras — muestras donde mi organización es vendedora o compradora.
+ * Comprador = el asignado al sellar, o el molino que la escaneó y cargó su análisis (PROPIO).
+ */
 export const GET = manejar(async (req: Request) => {
   const u = await usuarioDesdeRequest(req);
   const orgId = u.organizacion.id;
-  const { data, error } = await supabaseAdmin()
-    .from("muestras")
-    .select("*")
-    .or(`vendedor_org_id.eq.${orgId},comprador_org_id.eq.${orgId}`)
-    .order("creado_en", { ascending: false });
+  const sb = supabaseAdmin();
+
+  // Muestras que mi molino reclamó al escanear y cargar su análisis
+  const reclamadas = await sb.from("analisis_comprador").select("muestra_id").eq("cargado_por_org", orgId).eq("origen", "PROPIO");
+  if (reclamadas.error) throw reclamadas.error;
+  const idsReclamadas = (reclamadas.data ?? []).map((r) => r.muestra_id as string);
+
+  let filtro = `vendedor_org_id.eq.${orgId},comprador_org_id.eq.${orgId}`;
+  if (idsReclamadas.length) filtro += `,id.in.(${idsReclamadas.map((id) => `"${id}"`).join(",")})`;
+  const { data, error } = await sb.from("muestras").select("*").or(filtro).order("creado_en", { ascending: false });
   if (error) throw error;
   const filas = data as MuestraRow[];
-  const orgs = await buscarOrganizaciones(filas.flatMap((m) => [m.vendedor_org_id, m.comprador_org_id]));
-  const body: MuestrasRespuesta = { muestras: filas.map((m) => muestraApi(m, orgs)) };
+
+  // Comprador "por análisis" de las muestras selladas sin comprador
+  const sinComprador = filas.filter((m) => !m.comprador_org_id).map((m) => m.id);
+  const compradorPorAnalisis = new Map<string, string>();
+  if (sinComprador.length) {
+    const r = await sb
+      .from("analisis_comprador")
+      .select("muestra_id, cargado_por_org")
+      .in("muestra_id", sinComprador)
+      .eq("origen", "PROPIO");
+    if (r.error) throw r.error;
+    for (const a of r.data ?? []) compradorPorAnalisis.set(a.muestra_id as string, a.cargado_por_org as string);
+  }
+
+  const orgs = await buscarOrganizaciones(
+    filas.flatMap((m) => [m.vendedor_org_id, m.comprador_org_id, compradorPorAnalisis.get(m.id) ?? null]),
+  );
+  const body: MuestrasRespuesta = { muestras: filas.map((m) => muestraApi(m, orgs, compradorPorAnalisis.get(m.id))) };
   return NextResponse.json(body);
 });
 

@@ -25,6 +25,11 @@ export const GET = manejar(async (req: Request, ctx: { params: Promise<{ id: str
   if (!esParte(u, m)) throw new ApiError(403, "SIN_PERMISO", "Tu organización no es parte de esta muestra");
 
   const a = await buscarAnalisis(id);
+  // Sellada sin comprador: una vez que un molino la reclamó (cargó su análisis), los otros molinos ya no la ven.
+  const reclamadaPor = !m.comprador_org_id && a?.origen === "PROPIO" ? a.cargado_por_org : null;
+  if (reclamadaPor && u.organizacion.id !== reclamadaPor && u.organizacion.id !== m.vendedor_org_id) {
+    throw new ApiError(403, "SIN_PERMISO", "Esta muestra ya la recibió otro comprador");
+  }
   const orgs = await buscarOrganizaciones([m.vendedor_org_id, m.comprador_org_id, a?.cargado_por_org ?? null]);
 
   const [fotoUrl, verificacion] = await Promise.all([
@@ -42,7 +47,7 @@ export const GET = manejar(async (req: Request, ctx: { params: Promise<{ id: str
 
   const origen = a ? null : origenPara(u, m);
   const body: MuestraDetalleRespuesta = {
-    muestra: muestraApi(m, orgs),
+    muestra: muestraApi(m, orgs, reclamadaPor),
     foto_url: fotoUrl,
     verificacion,
     analisis_comprador: a ? analisisApi(a, orgs) : null,
