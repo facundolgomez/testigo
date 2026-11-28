@@ -44,17 +44,17 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 
 ### Backend (13:30–16:00)
 
-- [ ] **A7** 🔴 `lib/supabase.ts` (cliente con service role) + helper `usuarioDesdeRequest(req)` que valida el Bearer y devuelve el perfil y la organización. Ruta `GET /api/me`.
+- [~] **A7** 🔴 `lib/supabase.ts` (cliente con service role) + helper `usuarioDesdeRequest(req)` que valida el Bearer y devuelve el perfil y la organización. Ruta `GET /api/me`. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
 - [x] **A8** 🔴 `lib/chain.ts` con viem: las funciones de la sección 7.1. *Listo cuando:* un script de prueba registra una muestra en la red local y `verificarHash` da true.
-- [ ] **A9** 🔴 `POST /api/muestras`: subir la foto, calcular el hash de la foto, insertar, calcular el hash del registro, llamar a `registrarMuestra` y guardar la tx. *Listo cuando:* con curl o Postman queda la fila en Supabase y la tx en el explorador.
-- [ ] **A10** 🔴 `GET /api/verificar/:id` (público): recalcular y llamar a `verificarHash`. *Listo cuando:* da `VERIFICADO` para la 0231.
-- [ ] **A11** 🔴 `POST /api/demo/alterar/:id` y `/api/demo/reset/:id`, protegidos con `DEMO_MODE`. *Listo cuando:* alterar → `ALTERADO`; reset → `VERIFICADO`.
-- [ ] **A12** 🔴 `POST /api/muestras/:id/analisis`: inserta, hashea, llama a `registrarAnalisisComprador`, lee `getComparacion` y la guarda en `comparacion`. *Listo cuando:* el caso de la demo devuelve 0 / 150 / 400 y conflicto.
-- [ ] **A13** 🔴 `GET /api/muestras` y `GET /api/muestras/:id` (con signed URL de la foto y la comparación).
-- [ ] **A14** 🔴 `GET /api/organizaciones?tipo=MOLINO`.
+- [~] **A9** 🔴 `POST /api/muestras`: subir la foto, calcular el hash de la foto, insertar, calcular el hash del registro, llamar a `registrarMuestra` y guardar la tx. *Listo cuando:* con curl o Postman queda la fila en Supabase y la tx en el explorador. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
+- [~] **A10** 🔴 `GET /api/verificar/:id` (público): recalcular y llamar a `verificarHash`. *Listo cuando:* da `VERIFICADO` para la 0231. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
+- [~] **A11** 🔴 `POST /api/demo/alterar/:id` y `/api/demo/reset/:id`, protegidos con `DEMO_MODE`. *Listo cuando:* alterar → `ALTERADO`; reset → `VERIFICADO`. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
+- [~] **A12** 🔴 `POST /api/muestras/:id/analisis`: inserta, hashea, llama a `registrarAnalisisComprador`, lee `getComparacion` y la guarda en `comparacion`. *Listo cuando:* el caso de la demo devuelve 0 / 150 / 400 y conflicto. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
+- [~] **A13** 🔴 `GET /api/muestras` y `GET /api/muestras/:id` (con signed URL de la foto y la comparación). — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
+- [~] **A14** 🔴 `GET /api/organizaciones?tipo=MOLINO`. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
 - [ ] **A15** 🔴 Cargar todas las variables de entorno en Vercel y probar las rutas de A9 a A13 contra Amoy desde el deploy.
 - [ ] **A16** 🟡 Script `seed-demo` que deja la `MUESTRA-0230` sellada y analizada en Amoy (el respaldo de la demo).
-- [ ] **A17** 🟡 Origen `DECLARADO_POR_VENDEDOR`: cuando el que llama es el vendedor, se acepta con ese origen.
+- [~] **A17** 🟡 Origen `DECLARADO_POR_VENDEDOR`: cuando el que llama es el vendedor, se acepta con ese origen. — *Código listo y compilando; falta la prueba end-to-end con Supabase.*
 - [ ] **A18** ⚪ Expediente: el hash de la página imprimible y `registrarExpediente`.
 
 ## Carril B — Frontend
