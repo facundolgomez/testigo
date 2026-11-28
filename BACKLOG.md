@@ -35,7 +35,7 @@ Ruta para ir de 11:00 a 18:00. Las tareas se hacen **en orden dentro de cada car
 ### Contrato (11:30–13:30)
 
 - [x] **A0** 🔴 Congelar el formato del hash: `app/src/lib/numeros.ts` (`aEntero`, `aTexto`) y `app/src/lib/hash.ts` (`armarPayloadMuestra`, `armarPayloadAnalisis`, `sha256Hex`), con tests. *Listo cuando:* el mismo input da siempre el mismo hash y "0,40" da 40. **B y A no cambian esto después sin avisar.**
-- [ ] **A1** 🔴 Inicializar Hardhat en `contracts/` (toolbox viem + OpenZeppelin). *Listo cuando:* `npx hardhat compile` corre sin errores.
+- [x] **A1** 🔴 Inicializar Hardhat en `contracts/` (toolbox viem + OpenZeppelin). *Listo cuando:* `npx hardhat compile` corre sin errores.
 - [ ] **A2** 🔴 `TestigoRegistry.sol` según la sección 4 del spec técnico: structs, tabla en el constructor, `calcularDescuento`, `registrarMuestra`, `registrarAnalisisComprador` (con la comparación adentro), los getters, `verificarHash` y los eventos.
 - [ ] **A3** 🔴 Los 6 tests de la sección 4.6. *Listo cuando:* `npx hardhat test` da todo en verde, y el caso de la demo da 0 / 150 / 400 con conflicto.
 - [ ] **A4** 🔴 `scripts/deploy.ts`: despliega, imprime la dirección y copia el ABI a `app/src/abi/`. Probarlo contra la red local (`npx hardhat node`).
